@@ -1,0 +1,24 @@
+{
+  "name": "cup-cup-bowl",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A daily browser game: stop the line where you think everyone else stops, and see how normal you are.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "dev": "wrangler d1 migrations apply DB --local -y && wrangler dev",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "format": "prettier --write .",
+    "deploy": "wrangler deploy && wrangler d1 migrations apply DB --remote"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@playwright/test": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

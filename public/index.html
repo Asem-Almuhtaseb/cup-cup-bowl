@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cup Cup Bowl</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="When does a cup become a bowl? Stop where everyone stops. How normal are you? Ten new questions every day."
+    />
+    <meta name="theme-color" content="#fff1dc" />
+
+    <!-- What chat apps show next to a link. src/friend-page.js changes these words for friend links. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Cup Cup Bowl" />
+    <meta
+      property="og:description"
+      content="When does a cup become a bowl? Stop where everyone stops. How normal are you?"
+    />
+    <meta property="og:url" content="https://play.cupcupbowl.workers.dev/" />
+    <meta property="og:image" content="https://play.cupcupbowl.workers.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap"
+    />
+    <link rel="stylesheet" href="/style.css" />
+
+    <!-- Loads the parts of the game at the same time, not one after the other. -->
+    <link rel="modulepreload" href="/game/api.js" />
+    <link rel="modulepreload" href="/game/days.js" />
+    <link rel="modulepreload" href="/game/fall.js" />
+    <link rel="modulepreload" href="/game/floor.js" />
+    <link rel="modulepreload" href="/game/friend-game.js" />
+    <link rel="modulepreload" href="/game/numbers.js" />
+    <link rel="modulepreload" href="/game/play.js" />
+    <link rel="modulepreload" href="/game/result.js" />
+    <link rel="modulepreload" href="/game/score.js" />
+    <link rel="modulepreload" href="/game/screen.js" />
+    <link rel="modulepreload" href="/game/state.js" />
+    <link rel="modulepreload" href="/game/storage.js" />
+    <link rel="modulepreload" href="/pictures/day-1.js" />
+    <link rel="modulepreload" href="/pictures/kit.js" />
+    <script type="module" src="/game/main.js"></script>
+  </head>
+
+  <body>
+    <main id="game" class="home">
+      <!-- The words exist twice: dark on the left of the line and white on the right of it. -->
+      <section class="half left">
+        <div class="text">
+          <h1 class="logo"><span>Cup</span> <span>Cup</span> <span>Bowl</span></h1>
+          <p>
+            Every day, ten things slowly turn into something else. Stop where everyone stops, or you
+            fall. How normal are you?
+          </p>
+        </div>
+      </section>
+      <section class="half right" aria-hidden="true">
+        <div class="text">
+          <h1 class="logo"><span>Cup</span> <span>Cup</span> <span>Bowl</span></h1>
+          <p>
+            Every day, ten things slowly turn into something else. Stop where everyone stops, or you
+            fall. How normal are you?
+          </p>
+        </div>
+      </section>
+
+      <svg
+        id="picture"
+        viewBox="0 0 400 360"
+        preserveAspectRatio="xMidYMax meet"
+        aria-hidden="true"
+      ></svg>
+      <canvas id="floor" aria-hidden="true"></canvas>
+      <span class="word from" aria-hidden="true">cup</span>
+      <span class="word to" aria-hidden="true">bowl</span>
+
+      <div id="friend-line"></div>
+      <div class="tag" id="friend-tag"></div>
+      <div class="tag" id="your-tag" hidden></div>
+
+      <div id="knob">
+        <svg viewBox="0 0 34 20" aria-hidden="true">
+          <path
+            d="M10 2 2 10l8 8M24 2l8 8-8 8"
+            fill="none"
+            stroke="#1d1033"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <input
+          id="slider"
+          type="range"
+          min="0"
+          max="1000"
+          step="10"
+          value="0"
+          aria-label="Position of the line"
+        />
+      </div>
+
+      <div id="footer"><button id="action">Play today's ten</button></div>
+    </main>
+
+    <section id="end" hidden>
+      <div id="banner"></div>
+      <div class="result">
+        <h1 id="result-title"></h1>
+        <p id="result-text"></p>
+
+        <div class="buttons" id="main-buttons">
+          <button id="share" class="main"></button>
+          <button id="friend-button"></button>
+          <button id="more-button" hidden></button>
+        </div>
+        <div class="buttons" id="friend-options" hidden>
+          <p>
+            Your friend gets 5 of your pictures and guesses where you stopped. The closer the guess,
+            the more points they get.
+          </p>
+          <button id="send-link" class="main">Send a link</button>
+          <button id="same-phone">We are together, use this phone</button>
+          <button id="back">Back</button>
+        </div>
+
+        <p id="countdown"></p>
+        <div id="comparison"></div>
+        <p class="note" id="note"></p>
+      </div>
+    </section>
+
+    <noscript>Cup Cup Bowl needs JavaScript to run.</noscript>
+  </body>
+</html>
